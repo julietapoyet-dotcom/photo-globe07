@@ -80,7 +80,8 @@ export function useHandTracking() {
           throw new Error("Camera API not available");
         }
 
-        const hands = new mpHands.Hands({
+       const HandsClass = mpHands.Hands || window.Hands;
+const hands = new HandsClass({
           locateFile: (file) =>
             `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`,
         });
