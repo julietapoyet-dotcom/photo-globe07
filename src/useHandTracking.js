@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Hands } from "@mediapipe/hands";
-import { Camera } from "@mediapipe/camera_utils";
+import * as mpHands from "@mediapipe/hands";
+import * as mpCamera from "@mediapipe/camera_utils";
 
 const WRIST = 0;
 
@@ -80,7 +80,7 @@ export function useHandTracking() {
           throw new Error("Camera API not available");
         }
 
-        const hands = new Hands({
+        const hands = new mpHands.Hands({
           locateFile: (file) =>
             `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`,
         });
@@ -117,7 +117,7 @@ export function useHandTracking() {
         videoRef.current.srcObject = stream;
         await videoRef.current.play();
 
-        const camera = new Camera(videoRef.current, {
+        const camera = new mpCamera.Camera(videoRef.current, {
           onFrame: async () => {
             if (handsRef.current && videoRef.current) {
               await handsRef.current.send({
